@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export function Logo({ light = false, prominent = false }: { light?: boolean; prominent?: boolean }) {
   return (
-    <Link href="/" className="site-logo inline-flex shrink-0 items-center" aria-label="Greenway, inicio">
+    <Link href="/#home-hero" className="site-logo inline-flex shrink-0 items-center" aria-label="Greenway, volver a la portada">
       <Image
         src="/media/logo.png"
         alt=""

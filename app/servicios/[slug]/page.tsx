@@ -1,21 +1,22 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { ServiceDetailPage } from '@/components/service-detail-page';
 import { StructuredData } from '@/components/structured-data';
 import { InternalPage } from '@/components/internal-page';
 import { isDetailedServiceSlug, servicePages } from '@/data/service-pages';
-import { services } from '@/data/site';
+import { serviceDirectory } from '@/data/site';
 import { createServicePageSchema } from '@/data/structured-data';
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return services.map(({ slug }) => ({ slug }));
+  return serviceDirectory.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const service = services.find((item) => item.slug === slug);
+  if (slug === 'gestion-y-trazabilidad') return { title: 'AppGreenway', robots: { index: false, follow: true } };
+  const service = serviceDirectory.find((item) => item.slug === slug);
   if (!service) return {};
   if (!isDetailedServiceSlug(slug)) {
     return {
@@ -52,7 +53,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
-  const service = services.find((item) => item.slug === slug);
+  if (slug === 'gestion-y-trazabilidad') permanentRedirect('/app-greenway');
+  if (slug === 'sustentabilidad-audiovisual') permanentRedirect('/proyectos#audiovisual');
+  const service = serviceDirectory.find((item) => item.slug === slug);
   if (!service) notFound();
   if (isDetailedServiceSlug(slug)) {
     const page = servicePages[slug];

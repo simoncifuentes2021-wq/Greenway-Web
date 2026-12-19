@@ -1,0 +1,52 @@
+.environments { padding: clamp(4.5rem, 8vw, 8rem) 0; background: #064b49; color: #fff; }
+.environments h2, .process h2 { max-width: 55rem; margin: 0; font-family: var(--font-manrope); font-size: clamp(2.6rem, 5vw, 5rem); font-weight: 650; line-height: 1.02; letter-spacing: -.055em; text-wrap: balance; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.5rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.card { position: relative; display: flex; min-height: clamp(20rem, 34vw, 29rem); overflow: hidden; flex-direction: column; justify-content: space-between; border: 1px solid rgb(255 255 255 / .24); border-radius: 1.1rem; background: #123d3b; color: #fff; isolation: isolate; }
+.card::after { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(4 35 33 / .25), transparent 45%, rgb(3 31 30 / .88)); content: ''; }
+.card img { z-index: -2; object-fit: cover; transition: transform 650ms cubic-bezier(.2,.7,.2,1); }
+.card:hover img, .card:focus-visible img { transform: scale(1.05); }
+.card:focus-visible { outline: 3px solid #a8c9bc; outline-offset: 4px; }
+.photoNote { align-self: flex-start; margin: 1.4rem; color: rgb(255 255 255 / .85); font-size: .67rem; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+.cardLabel { display: flex; align-items: end; justify-content: space-between; gap: 1rem; padding: clamp(1.3rem, 2.5vw, 2.2rem); font-family: var(--font-manrope); font-size: clamp(1.7rem, 2.6vw, 2.7rem); font-weight: 650; letter-spacing: -.04em; }
+.cardLabel span { display: grid; width: 2.7rem; height: 2.7rem; flex: 0 0 auto; place-items: center; border: 1px solid rgb(255 255 255 / .7); border-radius: 50%; font-family: var(--font-inter); font-size: 1.3rem; font-weight: 400; }
+.process { padding: clamp(4.5rem, 8vw, 8rem) 0; background: #f5f9f7; color: #142e3b; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); margin: clamp(3rem, 6vw, 5rem) 0 0; padding: 0; list-style: none; }
+.step { position: relative; padding-top: 1.5rem; border-top: 1px solid #a8c9bc; }
+.step:not(:last-child)::after { position: absolute; top: -2px; left: 50%; width: 50%; height: 3px; background: linear-gradient(90deg, #14776d, transparent); content: ''; }
+.stepNumber { color: #14776d; font-family: var(--font-manrope); font-size: .8rem; font-weight: 750; letter-spacing: .13em; }
+.stepMarker { display: grid; width: 4rem; height: 4rem; margin: 1.4rem 0 1.8rem; place-items: center; border: 1px solid #a8c9bc; border-radius: 50%; background: #fff; color: #064b49; font-family: var(--font-manrope); font-size: 1.4rem; font-weight: 700; box-shadow: 0 .5rem 1.5rem rgb(6 75 73 / .06); }
+.step h3 { max-width: 20rem; margin: 0; font-family: var(--font-manrope); font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.18; letter-spacing: -.035em; }
+.step p { max-width: 20rem; margin: .85rem 0 0; color: #526873; line-height: 1.6; }
+@media (max-width: 700px) {
+  .cards { grid-template-columns: 1fr; }
+  .card { min-height: 18rem; }
+  .steps { grid-template-columns: 1fr; gap: 2.5rem; }
+  .step:not(:last-child)::after { display: none; }
+  .step { padding-top: 1rem; }
+  .stepMarker { margin: 1rem 0; }
+}
+@media (prefers-reduced-motion: reduce) { .card img { transition: none; } }
+
+.appSection { overflow: hidden; padding: clamp(5rem, 9vw, 9rem) 0; background: #fff; color: #142e3b; }
+.appLayout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(2rem, 5vw, 6rem); }
+.appCopy h2 { max-width: 38rem; margin: 0; font-family: var(--font-manrope); font-size: clamp(2.7rem, 4.6vw, 5rem); font-weight: 650; line-height: 1.03; letter-spacing: -.055em; text-wrap: balance; }
+.appCopy p { max-width: 36rem; margin: 1.75rem 0 0; color: #526873; font-size: clamp(1.05rem, 1.3vw, 1.25rem); line-height: 1.7; }
+.appLink { display: inline-flex; min-height: 44px; align-items: center; gap: .8rem; margin-top: 1.75rem; border-bottom: 1px solid #14776d; color: #064b49; font-weight: 700; }
+.appVisual { position: relative; min-height: clamp(20rem, 35vw, 33rem); padding: 2rem 2rem 2.5rem; border-radius: 1.8rem; background: linear-gradient(145deg, #e9f2ed, #f7faf8); }
+.appDesktop { position: absolute; inset: 9% 16% 12% 5%; filter: drop-shadow(0 1.5rem 1.6rem rgb(20 46 59 / .15)); }
+.appDesktop img, .appPhone img { object-fit: contain; }
+.appPhone { position: absolute; z-index: 2; right: 0; bottom: 0; width: 31%; height: 71%; filter: drop-shadow(0 1rem 1rem rgb(20 46 59 / .18)); }
+.appVisual > span { position: absolute; left: 1.5rem; bottom: 1rem; color: #526873; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+.cta { position: relative; isolation: isolate; padding: clamp(5rem, 9vw, 9rem) 0; background: #064b49 url('/media/temporary/greenway-hero-event.jpg') center 48% / cover; color: #fff; }
+.cta::before { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(3 36 34 / .91), rgb(6 75 73 / .72) 75%, rgb(6 75 73 / .5)); content: ''; }
+.cta h2 { max-width: 62rem; margin: 0; font-family: var(--font-manrope); font-size: clamp(2.7rem, 5.5vw, 5.5rem); font-weight: 650; line-height: 1.03; letter-spacing: -.055em; text-wrap: balance; }
+.cta p { margin: 1.5rem 0 0; font-size: clamp(1.1rem, 1.5vw, 1.35rem); color: rgb(255 255 255 / .86); }
+.ctaActions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+.ctaActions .ctaPrimary, .ctaSecondary { display: inline-flex; min-height: 3.5rem; align-items: center; justify-content: center; gap: 1rem; padding: .85rem 1.5rem; border: 1px solid #fff; border-radius: .8rem; font-weight: 700; transition: transform 220ms ease, background 220ms ease; }
+.ctaActions .ctaPrimary { background: #fff; color: #064b49; }
+.ctaSecondary { background: rgb(255 255 255 / .08); color: #fff; }
+.ctaActions .ctaPrimary:hover, .ctaSecondary:hover { transform: translateY(-3px); }
+.ctaSecondary:hover { background: rgb(255 255 255 / .18); }
+@media (max-width: 800px) { .appLayout { grid-template-columns: 1fr; } .appVisual { min-height: 24rem; } }
+@media (max-width: 520px) { .appVisual { min-height: 18rem; padding: 1rem; } .ctaActions { flex-direction: column; align-items: stretch; } .ctaActions .ctaPrimary, .ctaSecondary { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .ctaActions .ctaPrimary, .ctaSecondary { transition: none; } }

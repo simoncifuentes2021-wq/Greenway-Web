@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Logo } from '@/components/logo';
 import { ButtonLink } from '@/components/ui/button-link';
-import { clientPortalUrl, navigation } from '@/data/site';
+import { navigation } from '@/data/site';
 
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const pathname = usePathname();
@@ -92,8 +92,8 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           </ul>
         </nav>
         <div className="hidden items-center gap-2 lg:flex">
-          <ButtonLink href={clientPortalUrl} variant="ghost" className="home-header-action !text-white hover:!bg-white/10">Acceso clientes</ButtonLink>
-          <ButtonLink href="/cotizar" className="home-header-action !border-white !bg-white !text-forest hover:!bg-ivory">Cotizar servicio</ButtonLink>
+          <ButtonLink href="/app-greenway" variant="ghost" className="home-header-action !text-white hover:!bg-white/10">Conocer APP</ButtonLink>
+<ButtonLink href="/cotizar" className="home-header-action !border-eco !bg-eco !text-white hover:!bg-forest">Cotizar servicio</ButtonLink>
         </div>
         <button
           ref={menuButtonRef}
@@ -115,12 +115,12 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           <ul className="container-site flex flex-col">
             {navigation.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} aria-current={(item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)) ? 'page' : undefined} className="group flex min-h-16 items-center justify-between border-b border-line font-display text-2xl font-semibold tracking-[-.04em] text-forest aria-[current=page]:text-petroleum" onClick={() => setOpen(false)}>{item.label}<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-[1.15rem] shrink-0 text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"><path d="M7 17 17 7M8 7h9v9" /></svg></Link>
+                <Link href={item.href} aria-current={(item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)) ? 'page' : undefined} className="group flex min-h-16 items-center justify-between border-b border-line font-display text-2xl font-semibold tracking-[-.04em] text-charcoal aria-[current=page]:text-petroleum" onClick={() => setOpen(false)}>{item.label}<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-[1.15rem] shrink-0 text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"><path d="M7 17 17 7M8 7h9v9" /></svg></Link>
               </li>
             ))}
           </ul>
           <div className="container-site mt-5 grid gap-3 sm:grid-cols-2">
-            <ButtonLink href={clientPortalUrl} variant="secondary">Acceso clientes</ButtonLink>
+            <ButtonLink href="/app-greenway" variant="secondary">Conocer APP</ButtonLink>
             <ButtonLink href="/cotizar">Cotizar servicio</ButtonLink>
           </div>
         </nav>

@@ -1,0 +1,9 @@
+.option { display: block; overflow: hidden; border: 1px solid #dbe9e2; border-radius: 1.15rem; background: #fff; transition: transform 450ms cubic-bezier(.2,.72,.2,1), box-shadow 450ms ease, border-color 450ms ease; }
+.option:hover, .option:focus-visible { transform: translateY(-7px); border-color: #14776d; box-shadow: 0 1.7rem 3.5rem rgb(6 75 73 / .16); }
+.option:focus-visible { outline: 3px solid #14776d; outline-offset: 4px; }
+.option > div:first-child img { transition: transform 700ms cubic-bezier(.2,.72,.2,1), filter 700ms ease; }
+.option:hover > div:first-child img, .option:focus-visible > div:first-child img { transform: scale(1.045); filter: saturate(1.12); }
+.discover { display: inline-flex; align-items: center; gap: .65rem; margin-top: 1.5rem; padding-bottom: .25rem; border-bottom: 1px solid #14776d; color: #064b49; font-size: .88rem; font-weight: 700; }
+.discover span { transition: transform 300ms ease; }
+.option:hover .discover span { transform: translate(3px, -3px); }
+@media (prefers-reduced-motion: reduce) { .option, .option > div:first-child img, .discover span { transition: none; } }

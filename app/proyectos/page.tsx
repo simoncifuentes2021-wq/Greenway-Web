@@ -5,9 +5,9 @@ import { createCorporatePageSchema } from '@/data/structured-data';
 
 export const metadata: Metadata = {
   title: 'Proyectos de gestión ambiental',
-  description: 'Sección de proyectos Greenway preparada para casos reales con desafío, solución, servicios, resultados y evidencia aprobada.',
+  description: 'Ejemplo de cómo Greenway integra gestión de residuos, reciclaje, asesoría ambiental y medición de huella de carbono en producciones audiovisuales.',
   alternates: { canonical: '/proyectos' },
-  openGraph: { title: 'Proyectos de gestión ambiental | Greenway', description: 'Experiencia en terreno documentada mediante casos reales cuando la información sea aprobada.', url: '/proyectos', type: 'website', images: [] },
+  openGraph: { title: 'Proyectos de gestión ambiental | Greenway', description: 'Soluciones ambientales para rodajes, producciones y proyectos audiovisuales.', url: '/proyectos', type: 'website', images: [] },
 };
 
 export default function Page() {

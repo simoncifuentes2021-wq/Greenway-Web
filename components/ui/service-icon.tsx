@@ -14,7 +14,6 @@ const iconPaths: Record<string, React.ReactNode> = {
   'gestion-y-trazabilidad': <><circle cx="6" cy="7" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="17" r="2"/><path d="m8 7 8-1M18 8v8M15 18l-6-1M6 15V9M8 9l7 6"/></>,
   'manejo-de-residuos': <><path d="M5 8h14l-1 12H6z"/><path d="M4 8h16M9 8V5h6v3M9 12v4M15 12v4"/></>,
   'movilidad-sostenible': <><circle cx="6.5" cy="17" r="3.5"/><circle cx="17.5" cy="17" r="3.5"/><path d="m6.5 17 4-7h4l3 7M10.5 10l3 7M8 7h3M14.5 10l2-3"/></>,
-  'sustentabilidad-audiovisual': <><rect x="4" y="7" width="12" height="10" rx="1"/><path d="m16 10 4-2v8l-4-2z"/><path d="M8 12c1.2-1.8 3.8-1.8 5 0-1.2 1.8-3.8 1.8-5 0Z"/></>,
 };
 
 export function ServiceIcon({ slug, className = '', ...props }: ServiceIconProps) {

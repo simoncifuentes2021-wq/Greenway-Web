@@ -17,7 +17,7 @@ export function InternalPage({ eyebrow, title, description, children }: Internal
         <div className="container-site">
           <Link href="/" className="text-sm font-semibold text-petroleum hover:underline">← Volver al inicio</Link>
           <p className="eyebrow mt-12 text-petroleum">{eyebrow}</p>
-          <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.7rem,6vw,5.7rem)] font-semibold leading-[.98] tracking-[-0.06em] text-forest">{title}</h1>
+          <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.7rem,6vw,5.7rem)] font-semibold leading-[.98] tracking-[-0.06em] text-charcoal">{title}</h1>
           <p className="mt-7 max-w-2xl text-lg leading-8 text-muted">{description}</p>
           {children}
         </div>

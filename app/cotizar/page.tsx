@@ -16,6 +16,6 @@ type Props = { searchParams: Promise<{ servicio?: string | string[] }> };
 export default async function Page({ searchParams }: Props) {
   const requested = (await searchParams).servicio;
   const candidate = Array.isArray(requested) ? requested[0] : requested;
-  const initialService = services.some((service) => service.slug === candidate) ? candidate ?? '' : '';
+  const initialService = services.some((service) => service.slug === candidate) || candidate === 'arriendo-de-equipamiento' ? candidate ?? '' : '';
   return <><StructuredData data={createCorporatePageSchema('/cotizar', 'Cotizar')} /><QuotePage initialService={initialService} /></>;
 }

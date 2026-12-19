@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import { approvedClientLogos, organizationCases } from '@/data/home';
 import styles from './projects-section.module.css';
 
 // Contenido de muestra: sustituir fotos, textos y cifras por casos autorizados.
@@ -101,10 +102,9 @@ export function ProjectsSection() {
       <div className="container-site">
         <div className={styles.heading}>
           <div>
-            <p className={styles.eyebrow}>Proyectos en acción / Vista de ejemplo</p>
-            <h2 id="projects-title">Así se ve el impacto <em>en terreno.</em></h2>
+            <h2 id="projects-title">Greenway <em>en acción</em></h2>
           </div>
-          <p>Una muestra de cómo contaremos cada proyecto: lo que hicimos, cómo lo hicimos y qué resultados obtuvimos.</p>
+          <p>Así se ve el impacto en terreno, conoce el trabajo que desarrollamos junto a nuestros clientes.</p>
         </div>
 
         <div className={styles.showcase} aria-roledescription="carrusel" aria-label="Ejemplos de proyectos Greenway">
@@ -189,6 +189,29 @@ export function ProjectsSection() {
         </div>
 
         <p className={styles.disclaimer}>Vista de diseño. Eventos, fotografías y cifras son ilustrativos; no corresponden a resultados reales de Greenway.</p>
+        <div className={styles.caseSection}>
+          <h3>Casos destacados</h3>
+          <ul>
+            {organizationCases.map((item) => (
+              <li key={item.organization}>
+                <h4>{item.organization}</h4>
+                <p>{item.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {approvedClientLogos.length > 0 && (
+          <div className={styles.clientLogos} aria-label="Clientes de Greenway">
+            <p>Clientes que han trabajado con nosotros</p>
+            <ul>
+              {approvedClientLogos.map((client) => (
+                <li key={client.name}>
+                  <Image src={client.src} alt={client.name} width={180} height={90} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

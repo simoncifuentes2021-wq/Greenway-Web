@@ -200,11 +200,11 @@
   place-items: center;
   border-radius: 50%;
   background: var(--eco-accent);
-  color: var(--forest);
+  color: white;
   font-family: var(--font-manrope);
   font-size: 0.64rem;
   font-weight: 800;
-  box-shadow: 0 0 0 0.35rem #0b2a23;
+  box-shadow: 0 0 0 0.35rem rgb(6 75 73 / 75%);
   transition:
     background-color 200ms ease,
     box-shadow 200ms ease,

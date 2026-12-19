@@ -1,8 +1,8 @@
-.section { background: #132c24; isolation: isolate; }
-.section::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 75% 55%, rgb(166 181 138 / .13), transparent 60%); }
-.path { position: absolute; width: 70%; right: -8%; top: -18%; z-index: -1; color: #b8c4a2; opacity: .3; transform: rotate(15deg); }
-.title { margin-top: 1.5rem; font-family: var(--font-manrope); font-size: clamp(2.7rem, 4.6vw, 4.7rem); font-weight: 520; line-height: 1.04; letter-spacing: -.055em; }
-.ownership { margin-top: 1.6rem; color: #c4d0b3; font-size: .8rem; }
+.section { background: var(--white); isolation: isolate; }
+.section::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 75% 55%, rgb(168 201 188 / .35), transparent 60%); }
+.path { position: absolute; width: 70%; right: -8%; top: -18%; z-index: -1; color: var(--sage); opacity: .45; transform: rotate(15deg); }
+.title { margin-top: 1.5rem; font-family: var(--font-manrope); font-size: clamp(2.6rem, 3.8vw, 4rem); font-weight: 570; line-height: 1.04; letter-spacing: -.055em; }
+.ownership { margin-top: .9rem; color: var(--eco-accent); font-size: .78rem; font-weight: 650; letter-spacing: .045em; }
 .deviceStage {
   position: relative;
   isolation: isolate;
@@ -14,8 +14,8 @@
   position: absolute;
   inset: 6% -4% 8% 7%;
   z-index: -1;
-  border-bottom: 1px solid rgb(255 255 255 / 18%);
-  background: radial-gradient(ellipse at 55% 85%, rgb(0 0 0 / .22), transparent 68%);
+  border-bottom: 1px solid rgb(168 201 188 / 75%);
+  background: radial-gradient(ellipse at 55% 85%, rgb(20 46 59 / .1), transparent 68%);
   content: '';
 }
 
@@ -24,7 +24,7 @@
   inset: 12% 2% 14% 13%;
   z-index: -1;
   border-radius: 50%;
-  background: rgb(121 168 107 / 8%);
+  background: rgb(168 201 188 / 28%);
   content: '';
   filter: blur(3.5rem);
 }
@@ -49,7 +49,7 @@
 }
 
 .stageLabel strong {
-  color: rgb(255 255 255 / 75%);
+  color: rgb(20 46 59 / 75%);
   font-size: .56rem;
   font-weight: 650;
   letter-spacing: .12em;
@@ -87,7 +87,7 @@
   bottom: 8%;
   display: flex;
   gap: 1.2rem;
-  color: rgb(255 255 255 / 72%);
+  color: rgb(20 46 59 / 72%);
   font-family: var(--font-manrope);
   font-size: .55rem;
   font-weight: 700;
@@ -100,7 +100,7 @@
   right: 3%;
   bottom: -2.15rem;
   width: min(92%, 37rem);
-  color: rgb(255 255 255 / 72%);
+  color: rgb(20 46 59 / 72%);
   font-size: .64rem;
   line-height: 1.5;
   text-align: right;
@@ -136,7 +136,7 @@
   .copy .description { margin-top: 1.05rem; font-size: 1rem; line-height: 1.65; }
   .copy .featureTitle { margin-top: 1.4rem; font-size: 1rem; }
   .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: .75rem; }
-  .feature { gap: .45rem; border: 1px solid rgb(255 255 255 / 14%); border-radius: .7rem; background: rgb(255 255 255 / 4%); padding: .7rem .6rem; font-size: .68rem; line-height: 1.45; }
+  .feature { gap: .45rem; border: 1px solid rgb(168 201 188 / 75%); border-radius: .7rem; background: rgb(168 201 188 / 18%); padding: .7rem .6rem; font-size: .68rem; line-height: 1.45; }
   .feature > span { margin-top: .32rem; }
   .copy .closing { margin-top: 1.1rem; font-size: .77rem; line-height: 1.55; }
   .portalButton { display: flex; width: 100%; justify-content: center; margin-top: 1.35rem; }
@@ -175,7 +175,7 @@
 
   .deviceMeta span { opacity: .58; transition: color 250ms ease, opacity 250ms ease; }
   .section :global([data-device='desktop']) .deviceMeta span:first-child,
-  .section :global([data-device='phone']) .deviceMeta span:last-child { color: #c3d0ad; opacity: 1; }
+  .section :global([data-device='phone']) .deviceMeta span:last-child { color: var(--eco-accent); opacity: 1; }
 
   .referenceNote {
     right: 3%;

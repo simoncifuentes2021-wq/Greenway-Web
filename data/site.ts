@@ -25,17 +25,18 @@ export const services: Service[] = [
   { slug: 'reciclaje', name: 'Reciclaje', shortName: 'Reciclaje', description: 'Planificación y operación de puntos limpios para recuperar materiales durante cada proyecto.' },
   { slug: 'limpieza', name: 'Limpieza', shortName: 'Limpieza', description: 'Equipos y procesos de limpieza coordinados con las necesidades reales de cada operación.' },
   { slug: 'economia-circular', name: 'Economía Circular', shortName: 'Economía circular', description: 'Soluciones para extender la vida útil de materiales y devolver recursos a ciclos productivos.' },
+  { slug: 'manejo-de-residuos', name: 'Manejo de Residuos', shortName: 'Residuos', description: 'Gestión integral desde la segregación en origen hasta el destino de cada flujo.' },
   { slug: 'huella-de-carbono', name: 'Huella de Carbono', shortName: 'Huella de carbono', description: 'Medición y gestión del impacto climático con información útil para tomar decisiones.' },
   { slug: 'energias-renovables', name: 'Energías Renovables', shortName: 'Energías limpias', description: 'Alternativas energéticas de menor impacto adaptadas a eventos y operaciones temporales.' },
-  { slug: 'asesoria-ambiental', name: 'Asesoría Ambiental', shortName: 'Asesoría', description: 'Acompañamiento técnico para definir objetivos, planes de acción y criterios ambientales.' },
-  { slug: 'gestion-y-trazabilidad', name: 'Gestión y Trazabilidad', shortName: 'Trazabilidad', description: 'Registro y seguimiento de la operación para convertir datos de terreno en información verificable.' },
-  { slug: 'manejo-de-residuos', name: 'Manejo de Residuos', shortName: 'Residuos', description: 'Gestión integral desde la segregación en origen hasta el destino de cada flujo.' },
   { slug: 'movilidad-sostenible', name: 'Movilidad Sostenible', shortName: 'Movilidad', description: 'Estrategias para reducir el impacto de los traslados asociados a personas y operación.' },
-  { slug: 'sustentabilidad-audiovisual', name: 'Sustentabilidad Audiovisual', shortName: 'Audiovisual', description: 'Criterios y soluciones ambientales aplicados a rodajes, producciones y locaciones.' },
+  { slug: 'asesoria-ambiental', name: 'Asesoría Ambiental', shortName: 'Asesoría', description: 'Acompañamiento técnico para definir objetivos, planes de acción y criterios ambientales.' },
 ];
+
+export const serviceDirectory: Service[] = services;
 
 // TODO(cliente): completar estos datos antes de publicar.
 export const contactInformation = { email: null, phone: null, address: null } as const;
+export const whatsappNumber = '56961253554';
 
 // TODO(cliente): agregar únicamente perfiles oficiales confirmados.
 export const socialLinks: NavigationItem[] = [];

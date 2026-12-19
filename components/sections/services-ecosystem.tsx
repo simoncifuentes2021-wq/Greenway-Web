@@ -1,180 +1,115 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { EcosystemSignal } from '@/components/ui/ecosystem-signal';
+import Link from 'next/link';
+import { useRef, useState } from 'react';
 import { ServiceIcon } from '@/components/ui/service-icon';
 import { services } from '@/data/site';
 import styles from './services-ecosystem.module.css';
-import { useLivingSystem } from '@/components/living-system/living-provider';
-import { useKineticDrag } from '@/hooks/use-kinetic-drag';
-import { ServiceOrbit } from '@/components/living-system/service-orbit';
-import { wrapIndex } from '@/utils/motion-physics';
 
-const nodes = [
-  { slug: 'reciclaje', x: 50, y: 4 },
-  { slug: 'limpieza', x: 77.04, y: 12.79 },
-  { slug: 'economia-circular', x: 93.75, y: 35.78 },
-  { slug: 'huella-de-carbono', x: 93.75, y: 64.22 },
-  { slug: 'energias-renovables', x: 77.04, y: 87.21 },
-  { slug: 'asesoria-ambiental', x: 50, y: 96 },
-  { slug: 'gestion-y-trazabilidad', x: 22.96, y: 87.21 },
-  { slug: 'manejo-de-residuos', x: 6.25, y: 64.22 },
-  { slug: 'movilidad-sostenible', x: 6.25, y: 35.78 },
-  { slug: 'sustentabilidad-audiovisual', x: 22.96, y: 12.79 },
+const wheelServices = [
+  'reciclaje', 'limpieza', 'economia-circular', 'manejo-de-residuos',
+  'huella-de-carbono', 'energias-renovables', 'movilidad-sostenible', 'asesoria-ambiental',
 ] as const;
 
-const mediaByService: Record<string, { src: string; position: string; label: string }> = {
-  reciclaje: { src: '/media/temporary/greenway-operations.jpg', position: 'center', label: 'Operación de reciclaje' },
-  limpieza: { src: '/media/temporary/greenway-operations.jpg', position: '64% center', label: 'Operación de limpieza' },
-  'economia-circular': { src: '/media/temporary/greenway-operations.jpg', position: '38% center', label: 'Continuidad de materiales' },
-  'huella-de-carbono': { src: '/media/temporary/greenway-field-assessment.jpg', position: 'center', label: 'Medición ambiental' },
-  'energias-renovables': { src: '/media/temporary/greenway-clean-energy.jpg', position: 'center', label: 'Energía e infraestructura' },
-  'asesoria-ambiental': { src: '/media/temporary/greenway-field-assessment.jpg', position: '42% center', label: 'Análisis y planificación' },
-  'gestion-y-trazabilidad': { src: '/media/temporary/greenway-field-assessment.jpg', position: '68% center', label: 'Datos y evidencia' },
-  'manejo-de-residuos': { src: '/media/temporary/greenway-operations.jpg', position: '70% center', label: 'Clasificación y gestión' },
-  'movilidad-sostenible': { src: '/media/temporary/greenway-clean-energy.jpg', position: '72% center', label: 'Movilidad sostenible' },
-  'sustentabilidad-audiovisual': { src: '/media/temporary/greenway-audiovisual.jpg', position: 'center', label: 'Producción audiovisual' },
+const mediaByService: Record<string, string> = {
+  reciclaje: '/media/temporary/greenway-operations.jpg',
+  limpieza: '/media/temporary/greenway-operations.jpg',
+  'economia-circular': '/media/temporary/greenway-operations.jpg',
+  'manejo-de-residuos': '/media/temporary/greenway-operations.jpg',
+  'huella-de-carbono': '/media/temporary/greenway-field-assessment.jpg',
+  'energias-renovables': '/media/temporary/greenway-clean-energy.jpg',
+  'movilidad-sostenible': '/media/temporary/greenway-clean-energy.jpg',
+  'asesoria-ambiental': '/media/temporary/greenway-field-assessment.jpg',
 };
 
+function sectorPath(index: number) {
+  const point = (degrees: number) => {
+    const radians = degrees * Math.PI / 180;
+    return `${50 + 48 * Math.cos(radians)} ${50 + 48 * Math.sin(radians)}`;
+  };
+  const start = -112.5 + index * 45;
+  return `M 50 50 L ${point(start)} A 48 48 0 0 1 ${point(start + 45)} Z`;
+}
+
 export function ServicesEcosystem() {
-  const engine = useLivingSystem();
-  const [selectedSlug, setSelectedSlug] = useState(() => engine.state.activeService ?? 'energias-renovables');
-  const [signalKey, setSignalKey] = useState(0);
-  const [hasActivated, setHasActivated] = useState(false);
-  const [hovered, setHovered] = useState<string | null>(null);
-  const [visited, setVisited] = useState(() => new Set(engine.visited));
-  const orbitRef = useRef<HTMLDivElement>(null);
-  const sectionRef = useRef<HTMLElement>(null);
-  const coreFeedbackRef = useRef<HTMLDivElement>(null);
-  const coreAuraRef = useRef<HTMLDivElement>(null);
-  const activeSlug = selectedSlug;
-  const centerSlug = selectedSlug;
-  const activeIndex = services.findIndex((service) => service.slug === activeSlug);
-  const activeNode = nodes.find((node) => node.slug === activeSlug) ?? nodes[0];
-  const centerIndex = services.findIndex((service) => service.slug === centerSlug);
-  const centerActive = services[centerIndex] ?? services[0];
-  const centerMedia = mediaByService[centerSlug] ?? mediaByService[services[0].slug];
-  useKineticDrag(orbitRef, {
-    onStep: (steps) => moveSelection(steps),
-    onFrame: (angle) => {
-      orbitRef.current?.querySelectorAll<HTMLElement | SVGSVGElement>('[data-orbit-rotate]').forEach((plane) => { plane.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`; });
-      orbitRef.current?.querySelectorAll<HTMLElement>('[data-orbit-node]').forEach((node) => {
-        node.style.transform = `${node.dataset.nodeLeft === 'true' ? 'translate(calc(-100% + 1.675rem), -50%)' : 'translate(-1.675rem, -50%)'} rotate(${-angle}deg)`;
-      });
-    },
-  });
-  useEffect(() => {
-    const feedback = coreFeedbackRef.current;
-    const aura = coreAuraRef.current;
-    if (!feedback || !aura || !hasActivated) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const coreDelay = 0;
-    const coreAnimation = feedback.animate(
-      reduce ? [{ opacity: .22 }, { opacity: .5 }, { opacity: .22 }] : [{ opacity: .18, transform: 'scale(.995)' }, { opacity: .55, transform: 'scale(1.012)', offset: .46 }, { opacity: .24, transform: 'scale(1)' }],
-      { duration: reduce ? 180 : 900, delay: coreDelay, easing: 'cubic-bezier(.2, .75, .25, 1)', fill: 'both' },
-    );
-    const auraAnimation = aura.animate(
-      reduce
-        ? [{ opacity: 0 }, { opacity: .5 }, { opacity: 0 }]
-        : [
-            { opacity: 0, transform: 'translate(-50%, -50%) scale(.99)' },
-            { opacity: .5, transform: 'translate(-50%, -50%) scale(1.02)', offset: .46 },
-            { opacity: 0, transform: 'translate(-50%, -50%) scale(1.045)' },
-          ],
-      { duration: reduce ? 180 : 1000, delay: coreDelay, easing: 'cubic-bezier(.2, .75, .25, 1)', fill: 'both' },
-    );
-    return () => { coreAnimation.cancel(); auraAnimation.cancel(); };
-  }, [activeSlug, hasActivated, signalKey]);
+  const [selectedSlug, setSelectedSlug] = useState<string>('reciclaje');
+  const [selectionKey, setSelectionKey] = useState(0);
+  const touchStart = useRef<number | null>(null);
+  const suppressClick = useRef(false);
+  const activeService = services.find((service) => service.slug === selectedSlug) ?? services[0];
 
-  const selectService = (slug: string) => {
-    engine.emit({ type: 'node', source: sectionRef.current ?? undefined, service: slug });
-    setVisited(new Set(engine.visited));
-    setHasActivated(true);
-    setSignalKey((current) => current + 1);
-    if (slug === selectedSlug) return;
+  function selectService(slug: string) {
     setSelectedSlug(slug);
-  };
+    setSelectionKey((key) => key + 1);
+  }
 
-  const moveSelection = (direction: number) => {
-    const next = wrapIndex(activeIndex + direction, services.length);
-    selectService(services[next].slug);
-  };
-
-  const centerLabel = useMemo(() => `${String(centerIndex + 1).padStart(2, '0')} / 10 · Evento / Operación Greenway`, [centerIndex]);
+  function step(direction: number) {
+    const index = wheelServices.indexOf(selectedSlug as (typeof wheelServices)[number]);
+    selectService(wheelServices[(index + direction + wheelServices.length) % wheelServices.length]);
+  }
 
   return (
-    <section ref={sectionRef} id="servicios-experiencia" aria-labelledby="ecosistema-title" className={styles.section} data-preview={hovered ?? ''}>
+    <section id="servicios-experiencia" aria-labelledby="ecosistema-title" className={styles.section}>
       <div className="container-site">
-        <div className={styles.heroGrid}>
+        <div className={styles.layout}>
           <div className={styles.intro}>
-            <p className="eyebrow text-eco">Ecosistema Greenway</p>
-            <h2 id="ecosistema-title" data-story-heading>Servicios <em>y soluciones</em></h2>
-            <p className={styles.description}>Sostenibilidad en acción, soluciones que reducen el impacto ambiental y aportan valor a cada evento y organización.</p>
-            <p className={styles.instruction}>Selecciona un servicio en la rueda para conocerlo.</p>
+            <h2 id="ecosistema-title">Explora nuestros servicios</h2>
+            <p>Sostenibilidad en acción para abordar desafíos ambientales, operacionales y sanitarios, aportando valor a nuestros clientes.</p>
           </div>
-
-          <div className={styles.orbitStage} aria-label="Ecosistema interactivo de servicios">
-            <div ref={orbitRef} data-depth-plane data-service-drag="desktop" className={styles.orbitPlane}>
-            <svg data-orbit-rotate className={styles.connections} viewBox="0 0 1000 1000" aria-hidden="true">
-              {hasActivated ? <EcosystemSignal key={signalKey} x={activeNode.x} y={activeNode.y} /> : null}
-            </svg>
-
-            <div ref={coreAuraRef} data-core-aura className={styles.centerAura} aria-hidden="true" />
-            <div className={styles.center} id="ecosystem-center" aria-live="polite">
-              <Image key={`center-media-${centerSlug}`} src={centerMedia.src} alt={`Imagen temporal de referencia para ${centerActive.name}`} fill sizes="(min-width: 1200px) 21rem, 82vw" className={styles.centerImage} style={{ objectPosition: centerMedia.position }} />
-              <div className={styles.centerShade} />
-              <div ref={coreFeedbackRef} className={styles.centerFeedback} aria-hidden="true" />
-              <div key={`center-brand-${centerSlug}`} className={styles.centerBrand}><span className={styles.centerIcon}><ServiceIcon slug={centerSlug} /></span><p>{centerActive.name}</p><strong>{centerLabel}</strong><a className={styles.centerLink} href={`/servicios/${centerSlug}`} aria-label={`Conocer servicio: ${centerActive.name}`}>Conocer servicio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" /></svg></a></div>
-              <span className={styles.reference}>Visual referencial</span>
-            </div>
-
-            <div data-orbit-rotate className={styles.desktopNodes} aria-label="Seleccionar servicio">
-              {nodes.map((node) => {
-                const service = services.find((item) => item.slug === node.slug) ?? services[0];
-                const index = services.findIndex((item) => item.slug === node.slug);
-                const selected = node.slug === activeSlug;
+          <div className={styles.wheelColumn}>
+            <div className={styles.wheel} onClickCapture={(event) => {
+              if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; }
+            }} onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientX ?? null; }} onTouchEnd={(event) => {
+              if (touchStart.current === null) return;
+              const distance = event.changedTouches[0]?.clientX - touchStart.current;
+              touchStart.current = null;
+              if (Math.abs(distance) > 55) {
+                suppressClick.current = true;
+                window.setTimeout(() => { suppressClick.current = false; }, 350);
+                step(distance < 0 ? 1 : -1);
+              }
+            }} aria-label="Selecciona uno de los ocho servicios">
+              <svg className={styles.wheelSurface} viewBox="0 0 100 100" aria-hidden="true">
+                {wheelServices.map((slug, index) => <path key={slug} d={sectorPath(index)} className={`${styles.sector} ${slug === selectedSlug ? styles.sectorActive : ''}`} onClick={() => selectService(slug)} />)}
+              </svg>
+              {wheelServices.map((slug, index) => {
+                const service = services.find((item) => item.slug === slug)!;
+                const angle = (-90 + index * 45) * Math.PI / 180;
                 return (
-                  <button
-                    key={node.slug}
-                    data-orbit-node
-                    data-node-left={node.x < 50}
-                    data-visited={visited.has(node.slug)}
-                    data-preview={hovered === node.slug}
-                    type="button"
-                    aria-label={service.name}
-                    aria-pressed={selected}
-                    aria-controls="ecosystem-center"
-                    style={{ left: `${node.x}%`, top: `${node.y}%` }}
-                    className={`${styles.node} ${node.x < 50 ? styles.nodeLeft : ''} ${selected ? styles.activeNode : ''}`}
-                    onClick={() => selectService(node.slug)}
-                    onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(node.slug); }}
-                    onPointerLeave={() => setHovered(null)}
-                    onFocus={() => setHovered(node.slug)}
-                    onBlur={() => setHovered(null)}
-                  >
-                    <span className={styles.nodeIcon}><ServiceIcon slug={node.slug} /></span>
-                    <span className={styles.nodeCopy}><small>{String(index + 1).padStart(2, '0')}</small><strong>{service.name}</strong></span>
+                  <button key={slug} type="button" className={`${styles.wheelOption} ${slug === selectedSlug ? styles.selected : ''}`} style={{ left: `${50 + 34 * Math.cos(angle)}%`, top: `${50 + 34 * Math.sin(angle)}%` }} onClick={() => selectService(slug)} aria-pressed={slug === selectedSlug} aria-controls="selected-service">
+                    <ServiceIcon slug={slug} /><span>{service.name}</span>
                   </button>
                 );
               })}
+              <Link href="/#home-hero" className={styles.wheelCenter} aria-label="Greenway, volver al inicio"><Image src="/media/logo.png" alt="" width={2172} height={724} /></Link>
             </div>
-            <span className={styles.dragHint} aria-hidden="true">ARRASTRA · EXPLORA</span>
+            <div className={styles.mobileControls}>
+              <button type="button" onClick={() => step(-1)} aria-label="Servicio anterior">←</button>
+              <span>Desliza para explorar</span>
+              <button type="button" onClick={() => step(1)} aria-label="Servicio siguiente">→</button>
             </div>
           </div>
         </div>
-
-        <div className={styles.mobileArea}>
-          <ServiceOrbit active={activeSlug} visited={visited} hasActivated={hasActivated} signalKey={signalKey} onSelect={selectService} onStep={moveSelection}>
-          <div id="ecosystem-mobile-center" className={styles.touchCore} aria-live="polite">
-            <Image key={`mobile-media-${centerSlug}`} src={centerMedia.src} alt={`Imagen temporal de referencia para ${centerActive.name}`} fill sizes="82vw" className={styles.centerImage} style={{ objectPosition: centerMedia.position }} />
-            <div className={styles.centerShade} />
-            <div key={`mobile-brand-${centerSlug}`} className={styles.centerBrand}><span className={styles.centerIcon}><ServiceIcon slug={centerSlug} /></span><p>{centerActive.name}</p><strong>{centerLabel}</strong><a className={styles.centerLink} href={`/servicios/${centerSlug}`} aria-label={`Conocer servicio: ${centerActive.name}`}>Conocer servicio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" /></svg></a></div>
-            <span className={styles.reference}>Visual referencial</span>
+        <div id="selected-service" key={selectedSlug} className={styles.detail} aria-live="polite">
+          <div className={styles.detailImage}><Image src={mediaByService[selectedSlug]} alt={`Imagen referencial de ${activeService.name}`} fill sizes="(max-width: 700px) 100vw, 420px" /></div>
+          <div className={styles.detailCopy}>
+            <span className={styles.detailLabel}>Área seleccionada</span>
+            <h3>{activeService.name}</h3>
+            <p>{activeService.description}</p>
+            <Link href={`/servicios/${selectedSlug}`}>Conocer servicio <span aria-hidden="true">↗</span></Link>
           </div>
-          </ServiceOrbit>
+          {selectionKey > 0 && <span key={selectionKey} className={styles.selectionLine} aria-hidden="true" />}
         </div>
-
+        <aside className={styles.transversal} aria-labelledby="transversal-title">
+          <div className={styles.transversalIcon} aria-hidden="true"><ServiceIcon slug="gestion-y-trazabilidad" /></div>
+          <div className={styles.transversalCopy}>
+            <p>Capacidad transversal</p>
+            <h3 id="transversal-title">Gestión y trazabilidad</h3>
+            <span>Un plus que conecta los servicios con información, evidencias y reportabilidad para cada cliente.</span>
+          </div>
+          <Link href="/app-greenway">Conocer AppGreenway <span aria-hidden="true">↗</span></Link>
+        </aside>
       </div>
     </section>
   );

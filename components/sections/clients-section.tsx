@@ -7,7 +7,7 @@ export function ClientsSection() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow text-petroleum">Clientes</p>
-            <h2 id="clients-title" className="mt-3 font-display text-3xl font-semibold tracking-[-0.045em] text-forest sm:text-4xl">Confianza construida proyecto a proyecto.</h2>
+            <h2 id="clients-title" className="mt-3 font-display text-3xl font-semibold tracking-[-0.045em] text-charcoal sm:text-4xl">Confianza construida proyecto a proyecto.</h2>
           </div>
           <p className="text-xs text-muted">Logos pendientes de autorización.</p>
         </div>

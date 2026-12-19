@@ -1,0 +1,74 @@
+.hero { position: relative; isolation: isolate; display: flex; min-height: min(85svh, 50rem); align-items: center; padding: 8rem 0 4rem; background: #064b49 url('/media/temporary/greenway-operations.jpg') center 48% / cover; color: #fff; }
+.hero::before { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(2 35 34 / .92) 0%, rgb(4 47 45 / .73) 49%, rgb(4 47 45 / .22) 100%); content: ''; }
+.hero > div { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
+.heroCopy { max-width: 45rem; padding: 5rem 0; }
+.heroCopy h1 { margin: 0; }
+.heroCopy p { max-width: 38rem; margin: 1.6rem 0 0; color: rgb(255 255 255 / .9); font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.65; }
+.heroActions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.heroPhotoNote { align-self: flex-end; margin: 0; color: rgb(255 255 255 / .76); font-size: .65rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+.introduction { padding: clamp(4.5rem, 8vw, 8rem) 0; background: #fff; color: #142e3b; }
+.introHeading { display: grid; grid-template-columns: 1fr .75fr; align-items: end; gap: 3rem; }
+.introHeading h2 { max-width: 48rem; margin: 0; font-family: var(--font-manrope); font-size: clamp(2.7rem, 5vw, 5rem); font-weight: 650; letter-spacing: -.055em; line-height: 1.03; text-wrap: balance; }
+.introHeading p { max-width: 29rem; margin: 0 0 .35rem; color: #526873; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.6; }
+.stageGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.stage { position: relative; display: block; width: 100%; min-height: 19rem; padding: 0; border: 0; border-radius: 1.15rem; background: transparent; color: #142e3b; text-align: left; cursor: pointer; perspective: 1200px; }
+.stage:focus-visible { outline: 3px solid #14776d; outline-offset: 5px; }
+.stageInner { position: absolute; inset: 0; display: block; border-radius: inherit; transform-style: preserve-3d; transition: transform 760ms cubic-bezier(.2,.72,.2,1); }
+.stage[aria-pressed='true'] .stageInner { transform: rotateY(180deg); }
+.stageFront, .stageBack { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.3rem, 2vw, 1.8rem); overflow: hidden; border: 1px solid #d6e5de; border-radius: inherit; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 .6rem 1.5rem rgb(6 75 73 / .07); }
+.stageFront { background: #f0f6f2; }
+.stage:nth-child(even) .stageFront { background: #e8f1ec; }
+.stageBack { justify-content: space-between; border-color: #14776d; background: linear-gradient(145deg, #064b49, #14776d); color: #fff; transform: rotateY(180deg); }
+.stageBack .stageNumber { color: #a8c9bc; }
+.stageBackDetail { max-width: 24rem; font-family: var(--font-manrope); font-size: clamp(1rem, 1.4vw, 1.22rem); font-weight: 580; line-height: 1.48; }
+.stagePrompt { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding-top: .7rem; border-top: 1px solid rgb(20 119 109 / .25); color: #064b49; font-size: .77rem; font-weight: 700; }
+.stageBack .stagePrompt { border-color: rgb(255 255 255 / .3); color: #fff; }
+.stagePrompt span { font-size: 1.15rem; }
+.stageFront .stageTitle { margin-top: auto; }
+.stageNumber { color: #14776d; font-family: var(--font-manrope); font-size: .85rem; font-weight: 750; letter-spacing: .1em; }
+.stageTitle { font-family: var(--font-manrope); font-size: clamp(1.35rem, 2vw, 1.9rem); font-weight: 700; letter-spacing: -.045em; }
+.stageDescription { margin-top: .65rem; color: #526873; font-size: .94rem; line-height: 1.5; }
+@media (hover: hover) and (pointer: fine) { .stage:hover .stageInner { transform: rotateY(180deg); } .stage:hover { z-index: 2; } }
+@media (max-width: 1050px) { .stageGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .hero { min-height: 39rem; padding: 7rem 0 2.5rem; background-position: 62% center; } .hero::before { background: linear-gradient(90deg, rgb(2 35 34 / .83), rgb(2 35 34 / .45)); } .heroCopy { padding: 4rem 0; } .introHeading { grid-template-columns: 1fr; gap: 1rem; } .stageGrid { grid-template-columns: 1fr; } .stage { min-height: 15rem; } }
+@media (prefers-reduced-motion: reduce) { .stageInner { transition: none; } }
+
+.results { padding: clamp(4.5rem, 8vw, 8rem) 0; background: #064b49; color: #fff; }
+.resultsLayout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(3rem, 6vw, 7rem); }
+.resultsCopy h2 { max-width: 36rem; margin: 0; font-family: var(--font-manrope); font-size: clamp(2.8rem, 5vw, 5rem); font-weight: 650; line-height: 1.02; letter-spacing: -.055em; text-wrap: balance; }
+.resultsCopy p { max-width: 35rem; margin: 1.5rem 0 0; color: rgb(255 255 255 / .82); font-size: clamp(1.05rem, 1.45vw, 1.3rem); line-height: 1.65; }
+.resultsLink { display: inline-flex; min-height: 44px; align-items: center; gap: .8rem; margin-top: 2rem; border-bottom: 1px solid #a8c9bc; color: #fff; font-weight: 700; }
+.resultsLink:hover { color: #a8c9bc; }
+.resultsGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); margin: 0; padding: 0; list-style: none; }
+.resultsGrid li { padding-top: 1.5rem; border-top: 1px solid rgb(168 201 188 / .45); }
+.resultsGrid svg { width: 2rem; height: 2rem; color: #a8c9bc; }
+.resultsGrid h3 { margin: 1rem 0 .45rem; font-family: var(--font-manrope); font-size: clamp(1.1rem, 1.5vw, 1.4rem); font-weight: 650; }
+.resultsGrid p { margin: 0; color: rgb(255 255 255 / .72); font-size: .94rem; line-height: 1.55; }
+@media (max-width: 800px) { .resultsLayout { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .resultsGrid { gap: 1.4rem 1rem; } .resultsGrid h3 { font-size: 1rem; } .resultsGrid p { font-size: .85rem; } }
+
+.projects { padding: clamp(4.5rem, 8vw, 8rem) 0; background: #fff; color: #142e3b; }
+.projects h2 { max-width: 54rem; margin: 0; font-family: var(--font-manrope); font-size: clamp(2.7rem, 4.8vw, 4.7rem); font-weight: 650; line-height: 1.04; letter-spacing: -.055em; text-wrap: balance; }
+.projects > div > div:first-child > p { max-width: 44rem; margin: 1.5rem 0 0; color: #526873; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.6; }
+.projectGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); margin-top: 3rem; }
+.projectGrid article { padding-bottom: 1.5rem; border-bottom: 1px solid #a8c9bc; }
+.projectGrid article h3 { margin: 1.3rem 0 0; font-family: var(--font-manrope); font-size: clamp(1.2rem, 1.8vw, 1.7rem); font-weight: 650; letter-spacing: -.035em; }
+.projectGrid article p { margin: .75rem 0 0; color: #526873; line-height: 1.6; }
+.projectNote { margin: 1.6rem 0 0; color: #526873; font-size: .75rem; line-height: 1.5; }
+.related { padding: clamp(4rem, 7vw, 7rem) 0; background: #eaf3ee; color: #142e3b; }
+.related h2 { margin: 0; font-family: var(--font-manrope); font-size: clamp(2.3rem, 4vw, 4rem); font-weight: 650; letter-spacing: -.055em; }
+.relatedGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+.relatedGrid a { display: flex; min-height: 17rem; flex-direction: column; padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid #d6e5de; border-radius: 1.1rem; background: #fff; transition: transform 250ms ease, box-shadow 250ms ease; }
+.relatedGrid a:hover { transform: translateY(-4px); box-shadow: 0 1rem 2rem rgb(6 75 73 / .09); }
+.relatedGrid a:focus-visible { outline: 2px solid #14776d; outline-offset: 4px; }
+.relatedGrid a > span { color: #14776d; font-size: .7rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.relatedGrid h3 { margin: 1.2rem 0 0; font-family: var(--font-manrope); font-size: clamp(1.4rem, 2vw, 2rem); font-weight: 650; letter-spacing: -.04em; }
+.relatedGrid p { max-width: 30rem; margin: .8rem 0 1.8rem; color: #526873; line-height: 1.55; }
+.relatedGrid strong { margin-top: auto; color: #064b49; font-size: .9rem; }
+.recyclingCta { position: relative; isolation: isolate; padding: clamp(5rem, 9vw, 9rem) 0; background: #064b49 url('/media/temporary/greenway-hero-event.jpg') center 48% / cover; color: #fff; }
+.recyclingCta::before { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(3 36 34 / .93), rgb(6 75 73 / .7) 75%, rgb(6 75 73 / .4)); content: ''; }
+.recyclingCta h2 { max-width: 62rem; margin: 0; font-family: var(--font-manrope); font-size: clamp(2.8rem, 5.6vw, 5.7rem); font-weight: 650; line-height: 1.02; letter-spacing: -.055em; text-wrap: balance; }
+.recyclingCta p { max-width: 47rem; margin: 1.5rem 0 0; color: rgb(255 255 255 / .87); font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.6; }
+.recyclingCtaActions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2.3rem; }
+@media (max-width: 720px) { .projectGrid { grid-template-columns: 1fr; } .relatedGrid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .relatedGrid a { transition: none; } }

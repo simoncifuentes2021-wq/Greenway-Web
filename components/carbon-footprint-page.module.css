@@ -1,0 +1,73 @@
+.hero { position: relative; isolation: isolate; display: flex; min-height: min(88svh, 58rem); align-items: stretch; padding: 8.5rem 0 3rem; overflow: hidden; background: #064b49 url('/media/temporary/greenway-field-assessment.jpg') center 43% / cover no-repeat; color: white; }
+.hero::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(3 34 33 / .92) 0%, rgb(3 39 38 / .75) 43%, rgb(3 39 38 / .28) 100%), linear-gradient(0deg, rgb(3 34 33 / .42), transparent 35%); content: ''; }
+.hero > div { display: flex; flex-direction: column; }
+.heroGrid { display: flex; flex: 1; align-items: center; padding: 3.5rem 0; }
+.heroCopy { max-width: 47rem; }
+.heroPhotoNote { align-self: flex-end; margin: 0; color: rgb(255 255 255 / .8); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
+.eyebrow { margin: 0 0 1.15rem; color: #75ad96; font-size: .75rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+.hero .eyebrow, .evidence .eyebrow, .cta .eyebrow { color: #a8c9bc; }
+.hero h1, .intro h2, .sectionHeading h2, .terrain h2, .evidence h2, .impact h2, .cta h2 { margin: 0; font-family: var(--font-manrope); font-size: clamp(2.8rem, 5.2vw, 5.8rem); font-weight: 650; line-height: 1.04; letter-spacing: -.06em; text-wrap: balance; }
+.heroCopy > p:not(.eyebrow) { max-width: 39rem; margin: 1.7rem 0 0; color: rgb(255 255 255 / .8); font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.75; }
+.heroActions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.2rem; }
+.heroActions a, .portalGrid a, .cta a { display: inline-flex; min-height: 3.5rem; align-items: center; justify-content: center; gap: 1.2rem; padding: .8rem 1.4rem; border: 1px solid rgb(255 255 255 / .55); border-radius: .7rem; color: white; font-weight: 700; transition: background .25s ease, transform .25s ease; }
+.heroActions a:hover, .portalGrid a:hover, .cta a:hover { transform: translateY(-3px); }
+.heroActions a:first-child { border-color: white; background: white; color: #064b49; }
+.heroActions a:first-child:hover { background: #a8c9bc; }
+.introPhoto img, .scopePhoto img, .terrainPhotos img { object-fit: cover; }
+.intro, .scope, .terrain, .evidence, .impact, .cta { padding: clamp(4.5rem, 8vw, 8.5rem) 0; }
+.intro { background: #f5f6f0; }
+.introGrid { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(2rem, 7vw, 8rem); align-items: center; }
+.intro h2, .sectionHeading h2, .terrain h2, .evidence h2, .impact h2, .cta h2 { font-size: clamp(2.6rem, 4.6vw, 4.9rem); color: #064b49; }
+.intro p:not(.eyebrow), .sectionHeading > p, .terrain p:not(.eyebrow), .impact > div > p:not(.eyebrow) { max-width: 45rem; margin: 1.4rem 0 0; color: #526873; font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.75; }
+.introPhoto { position: relative; min-height: 30rem; overflow: hidden; border-radius: 1rem; }
+.introPhoto figcaption { position: absolute; right: 1rem; bottom: 1rem; padding: .5rem .7rem; border-radius: .3rem; background: rgb(6 75 73 / .84); color: white; font-size: .7rem; text-transform: uppercase; }
+.scope { background: white; }
+.sectionHeading { display: grid; grid-template-columns: 1.2fr .8fr; align-items: end; gap: 3rem; }
+.scopeGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.2rem; margin-top: 3.5rem; }
+.scopeCard { grid-column: span 2; overflow: hidden; border: 1px solid #d6e5de; border-radius: 1rem; background: #f8faf8; }
+.scopeCard:nth-child(4), .scopeCard:nth-child(5) { grid-column: span 3; }
+.scopePhoto { position: relative; height: clamp(12rem, 19vw, 17rem); overflow: hidden; }
+.scopePhoto img { transition: transform .6s ease; }
+.scopeCard:hover .scopePhoto img { transform: scale(1.055); }
+.scopeCopy { padding: clamp(1.25rem, 2vw, 2rem); }
+.scopeCopy span { color: #14776d; font-size: .78rem; font-weight: 800; letter-spacing: .12em; }
+.scopeCopy h3 { margin: .65rem 0 .8rem; color: #064b49; font-family: var(--font-manrope); font-size: clamp(1.25rem, 1.65vw, 1.65rem); letter-spacing: -.035em; }
+.scopeCopy p { margin: 0; color: #526873; line-height: 1.65; }
+.photoNote { margin: 1.3rem 0 0; color: #60726f; font-size: .8rem; }
+.terrain { background: #eef3ef; }
+.terrainGrid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(2rem, 6vw, 7rem); align-items: center; }
+.terrainPhotos { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(2, 12rem); gap: .8rem; }
+.terrainPhotos figure { position: relative; overflow: hidden; border-radius: .9rem; }
+.terrainPhotos figure:first-child { grid-row: span 2; }
+.terrainPhotos span { position: absolute; right: 1.2rem; bottom: 1.1rem; padding: .45rem .65rem; border-radius: .3rem; background: rgb(6 75 73 / .85); color: white; font-size: .7rem; text-transform: uppercase; }
+.evidence { background: #064b49; color: white; }
+.evidenceHeading { max-width: 57rem; }
+.evidence h2 { color: white; }
+.evidenceHeading > p:last-child, .portalGrid p:not(.eyebrow) { margin: 1.5rem 0 0; color: rgb(255 255 255 / .78); font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.7; }
+.resultGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 3.5rem; }
+.resultGrid article { min-height: 13rem; padding: 1.5rem; border: 1px solid rgb(255 255 255 / .22); border-radius: .85rem; background: rgb(255 255 255 / .07); }
+.resultGrid span { display: grid; width: 2.7rem; height: 2.7rem; place-items: center; border: 1px solid #a8c9bc; border-radius: 50%; color: #a8c9bc; font-size: 1.5rem; }
+.resultGrid h3 { margin: 1.4rem 0 .45rem; font-size: 1.1rem; }
+.resultGrid p { margin: 0; color: rgb(255 255 255 / .7); font-size: .9rem; line-height: 1.55; }
+.portalGrid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; margin-top: clamp(5rem, 9vw, 9rem); padding-top: clamp(4rem, 7vw, 7rem); border-top: 1px solid rgb(255 255 255 / .22); }
+.portalGrid h3 { margin: 0; font-family: var(--font-manrope); font-size: clamp(2.2rem, 3.6vw, 4rem); line-height: 1.07; letter-spacing: -.055em; }
+.portalGrid a { margin-top: 2rem; background: white; color: #064b49; }
+.portalGrid a:hover { background: #a8c9bc; }
+.appVisual { position: relative; min-height: 25rem; }
+.appVisual img:first-child { width: 90%; height: auto; filter: drop-shadow(0 1.5rem 2rem rgb(0 0 0 / .25)); }
+.appVisual img:last-child { position: absolute; right: 0; bottom: -1.5rem; width: 28%; height: auto; filter: drop-shadow(0 1.2rem 1.5rem rgb(0 0 0 / .38)); }
+.impact { background: #f5f6f0; }
+.impact h2 { max-width: 60rem; }
+.impact ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 3.5rem 0 0; padding: 0; border-top: 1px solid #a8c9bc; list-style: none; }
+.impact li { position: relative; padding: 2rem 1rem 0 0; color: #064b49; }
+.impact li::before { position: absolute; top: -.42rem; left: 0; width: .8rem; height: .8rem; border-radius: 50%; background: #14776d; content: ''; }
+.impact li span { display: block; margin-bottom: .75rem; color: #14776d; font-size: .8rem; font-weight: 800; }
+.impact li strong { font-family: var(--font-manrope); font-size: clamp(1.2rem, 2vw, 2rem); letter-spacing: -.04em; }
+.cta { background: #14776d; color: white; }
+.cta h2 { max-width: 60rem; color: white; }
+.cta p:not(.eyebrow) { max-width: 41rem; margin: 1.5rem 0 0; color: rgb(255 255 255 / .85); font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.65; }
+.cta a { min-height: 4rem; margin-top: 2.3rem; padding: 1rem 1.8rem; border-color: white; background: white; color: #064b49; font-size: 1.1rem; }
+.cta a:hover { background: #a8c9bc; }
+@media (max-width: 900px) { .introGrid, .terrainGrid, .portalGrid { grid-template-columns: 1fr; } .sectionHeading { grid-template-columns: 1fr; gap: .5rem; } .scopeCard { grid-column: span 3; } .scopeCard:nth-child(5) { grid-column: span 6; } .resultGrid { grid-template-columns: repeat(2, 1fr); } .appVisual { max-width: 44rem; min-height: 22rem; } }
+@media (max-width: 600px) { .hero { min-height: 43rem; padding: 7.5rem 0 2rem; background-position: 60% center; } .hero::before { background: linear-gradient(90deg, rgb(3 34 33 / .9), rgb(3 34 33 / .42)), linear-gradient(0deg, rgb(3 34 33 / .65), transparent 65%); } .heroGrid { padding: 3rem 0; } .heroActions a { width: 100%; } .introPhoto { min-height: 18rem; } .scopeGrid { grid-template-columns: 1fr; margin-top: 2rem; } .scopeCard, .scopeCard:nth-child(4), .scopeCard:nth-child(5) { grid-column: auto; } .scopePhoto { height: 13rem; } .terrainPhotos { grid-template-rows: repeat(2, 9rem); } .resultGrid { gap: .7rem; } .resultGrid article { padding: 1rem; } .resultGrid h3 { font-size: 1rem; } .appVisual { min-height: 13rem; } .impact ol { margin-top: 2.6rem; } .impact li { padding-right: .5rem; } .impact li strong { font-size: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .heroActions a, .portalGrid a, .cta a, .scopePhoto img { transition: none; } }

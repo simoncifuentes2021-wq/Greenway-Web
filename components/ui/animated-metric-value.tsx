@@ -61,16 +61,29 @@ export function AnimatedMetricValue({ value, delay = 0 }: { value: string; delay
     };
 
     let played = false;
-    const unlisten = engine.onEvent((event) => {
-      if (event.type !== 'metric' || event.source !== observedElement || played) return;
+    const startOnce = () => {
+      if (played) return;
       played = true;
+      observedElement.setAttribute('data-flow-reached', 'true');
       play();
+    };
+    const unlisten = engine.onEvent((event) => {
+      if (event.type !== 'metric' || event.source !== observedElement) return;
+      startOnce();
     });
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        startOnce();
+        visibility.disconnect();
+      }
+    }, { threshold: 0.35 });
+    visibility.observe(observedElement);
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const stopOnPreference = () => { if (preference.matches) { played = true; stop(); } };
     preference.addEventListener('change', stopOnPreference);
     return () => {
       unlisten();
+      visibility.disconnect();
       preference.removeEventListener('change', stopOnPreference);
       stop();
     };

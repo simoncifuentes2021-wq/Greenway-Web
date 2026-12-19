@@ -34,9 +34,9 @@ export const featuredAreas: FeaturedArea[] = [
   },
   {
     number: '02',
-    title: 'Huella y trazabilidad',
-    description: 'Medición ambiental, indicadores, evidencias y reportabilidad para respaldar cada decisión.',
-    href: '/servicios/gestion-y-trazabilidad',
+    title: 'Huella de carbono',
+    description: 'Medición del impacto climático e información útil para tomar decisiones ambientales.',
+    href: '/servicios/huella-de-carbono',
   },
   {
     number: '03',

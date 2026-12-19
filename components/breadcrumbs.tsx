@@ -15,9 +15,9 @@ export function Breadcrumbs({ items, light = false }: { items: BreadcrumbItem[];
             <li key={item.href} className="flex items-center gap-2">
               {index > 0 ? <span aria-hidden="true" className={light ? 'text-white/35' : 'text-line'}>/</span> : null}
               {current ? (
-                <span aria-current="page" className={light ? 'font-semibold text-white' : 'font-semibold text-forest'}>{item.name}</span>
+                <span aria-current="page" className={light ? 'font-semibold text-white' : 'font-semibold text-charcoal'}>{item.name}</span>
               ) : (
-                <Link href={item.href} className={`underline-offset-4 hover:underline ${light ? 'hover:text-white' : 'hover:text-forest'}`}>{item.name}</Link>
+                <Link href={item.href} className={`underline-offset-4 hover:underline ${light ? 'hover:text-white' : 'hover:text-charcoal'}`}>{item.name}</Link>
               )}
             </li>
           );

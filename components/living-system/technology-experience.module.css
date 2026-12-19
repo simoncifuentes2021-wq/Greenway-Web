@@ -8,7 +8,7 @@
   .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; align-items: center; margin-top: 4rem; }
   .controls > span { flex-basis: 100%; text-align: center; font-size: .68rem; color: #d0ddc2; margin-bottom: .3rem; }
   .controls button { min-height: 44px; border: 1px solid #8c9e80; border-radius: 2rem; padding: .6rem 1.2rem; font-size: .75rem; cursor: pointer; }
-  .controls button[aria-pressed='true'] { background: #c3d0ad; color: #163d35; }
+.controls button[aria-pressed='true'] { background: var(--sage); color: var(--eco-accent); }
 }
 
 @media (max-width: 639px) {

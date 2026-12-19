@@ -9,9 +9,9 @@ type ButtonLinkProps = {
 };
 
 const variants = {
-  primary: 'bg-forest text-white hover:bg-petroleum border-forest',
-  secondary: 'border-forest text-forest hover:bg-forest hover:text-white',
-  ghost: 'border-transparent text-forest hover:bg-forest/8',
+  primary: 'bg-eco text-white hover:bg-forest border-eco',
+  secondary: 'border-eco text-eco hover:bg-eco hover:text-white',
+  ghost: 'border-transparent text-eco hover:bg-eco/8',
 };
 
 export function ButtonLink({ href, children, variant = 'primary', className = '' }: ButtonLinkProps) {

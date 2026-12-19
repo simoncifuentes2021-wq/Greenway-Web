@@ -11,7 +11,7 @@ export function FeaturedServices() {
         <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:items-end">
           <div>
             <p className="eyebrow text-petroleum">Servicios destacados</p>
-            <h2 id="featured-services-title" className="mt-5 font-display text-[clamp(2.5rem,5vw,4.8rem)] font-semibold leading-none tracking-[-0.055em] text-forest">Soluciones que trabajan juntas.</h2>
+            <h2 id="featured-services-title" className="mt-5 font-display text-[clamp(2.5rem,5vw,4.8rem)] font-semibold leading-none tracking-[-0.055em] text-charcoal">Soluciones que trabajan juntas.</h2>
           </div>
           <p className="max-w-2xl text-lg leading-8 text-muted lg:justify-self-end">Desde la planificación hasta los resultados, conectamos capacidad operativa, tecnología y conocimiento ambiental.</p>
         </div>
@@ -30,12 +30,12 @@ export function FeaturedServices() {
           <div className="divide-y divide-line bg-white">
             {secondary.map((area, index) => (
               <Link key={area.number} href={area.href} className="group grid min-h-[185px] gap-5 bg-white px-6 py-7 sm:grid-cols-[3.5rem_1fr_auto] sm:items-start sm:px-8 sm:py-8">
-                <span className="grid size-11 place-items-center rounded-full border border-line text-petroleum"><ServiceIcon slug={['gestion-y-trazabilidad', 'energias-renovables', 'movilidad-sostenible'][index]} className="size-5" /></span>
+                <span className="grid size-11 place-items-center rounded-full border border-line text-petroleum"><ServiceIcon slug={['huella-de-carbono', 'energias-renovables', 'movilidad-sostenible'][index]} className="size-5" /></span>
                 <span>
-                  <span className="block font-display text-2xl font-semibold tracking-[-0.035em] text-forest sm:text-3xl">{area.title}</span>
+                  <span className="block font-display text-2xl font-semibold tracking-[-0.035em] text-charcoal sm:text-3xl">{area.title}</span>
                   <span className="mt-3 block max-w-xl text-sm leading-6 text-muted">{area.description}</span>
                 </span>
-                <span aria-hidden="true" className="hidden size-11 items-center justify-center rounded-full border border-line text-forest transition-colors group-hover:border-forest group-hover:bg-forest group-hover:text-white sm:flex">↗</span>
+                <span aria-hidden="true" className="hidden size-11 items-center justify-center rounded-full border border-line text-charcoal transition-colors group-hover:border-forest group-hover:bg-forest group-hover:text-white sm:flex">↗</span>
               </Link>
             ))}
           </div>

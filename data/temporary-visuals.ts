@@ -38,5 +38,4 @@ export const temporaryServiceVisuals: Record<string, TemporaryVisual> = {
   'gestion-y-trazabilidad': temporaryVisuals.fieldAssessment,
   'energias-renovables': temporaryVisuals.cleanEnergy,
   'movilidad-sostenible': temporaryVisuals.cleanEnergy,
-  'sustentabilidad-audiovisual': temporaryVisuals.audiovisual,
 };

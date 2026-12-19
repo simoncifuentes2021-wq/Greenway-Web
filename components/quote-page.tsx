@@ -29,17 +29,17 @@ export function QuotePage({ initialService }: { initialService: string }) {
           <div className="container-site grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
             <div>
               <p className="eyebrow text-petroleum">Información del proyecto</p>
-              <h2 id="quote-form-title" className="mt-5 font-display text-[clamp(2.4rem,5vw,4.6rem)] font-semibold leading-none tracking-[-0.055em] text-forest">Lo esencial para entender tu necesidad.</h2>
+              <h2 id="quote-form-title" className="mt-5 font-display text-[clamp(2.4rem,5vw,4.6rem)] font-semibold leading-none tracking-[-0.055em] text-charcoal">Lo esencial para entender tu necesidad.</h2>
               <p className="mt-6 max-w-lg text-base leading-7 text-muted">Los campos obligatorios permiten identificar a la persona, la organización, el servicio y el contexto inicial. Teléfono, fecha y ubicación son opcionales.</p>
               <div className="mt-8 border-l-2 border-eco bg-white/55 py-1 pl-5 text-sm leading-6 text-muted">
-                <p className="font-semibold text-forest">Envío pendiente de configuración</p>
+                <p className="font-semibold text-charcoal">Envío pendiente de configuración</p>
                 <p className="mt-2">La interfaz está lista, pero todavía no existe un backend o proveedor definido. El formulario no envía ni almacena datos.</p>
               </div>
             </div>
 
             <form aria-describedby="form-status" className="border border-line border-t-[3px] border-t-forest bg-white p-6 sm:p-9 lg:p-11" noValidate>
               <fieldset>
-                <legend className="mb-7 flex w-full items-center gap-4 font-display text-lg font-semibold tracking-[-.025em] text-forest"><span className="font-display text-xs font-bold text-eco">01</span>Contacto</legend>
+                <legend className="mb-7 flex w-full items-center gap-4 font-display text-lg font-semibold tracking-[-.025em] text-charcoal"><span className="font-display text-xs font-bold text-eco">01</span>Contacto</legend>
                 <div className="grid gap-6 sm:grid-cols-2">
                 <Field label="Nombre" id="name" required><input className={inputClass} id="name" name="name" type="text" autoComplete="name" required /></Field>
                 <Field label="Empresa u organización" id="organization" required><input className={inputClass} id="organization" name="organization" type="text" autoComplete="organization" required /></Field>
@@ -48,12 +48,13 @@ export function QuotePage({ initialService }: { initialService: string }) {
                 </div>
               </fieldset>
               <fieldset className="mt-10 border-t border-line pt-9">
-                <legend className="flex w-full items-center gap-4 bg-white pr-4 font-display text-lg font-semibold tracking-[-.025em] text-forest"><span className="font-display text-xs font-bold text-eco">02</span>Proyecto</legend>
+                <legend className="flex w-full items-center gap-4 bg-white pr-4 font-display text-lg font-semibold tracking-[-.025em] text-charcoal"><span className="font-display text-xs font-bold text-eco">02</span>Proyecto</legend>
                 <div className="mt-7 grid gap-6 sm:grid-cols-2">
                 <Field label="Servicio" id="service" required>
                   <select className={inputClass} id="service" name="service" defaultValue={initialService} required>
                     <option value="">Selecciona un servicio</option>
                     {services.map((service) => <option key={service.slug} value={service.slug}>{service.name}</option>)}
+                    <option value="arriendo-de-equipamiento">Arriendo de equipamiento</option>
                     <option value="varios-servicios">Necesito combinar varios servicios</option>
                     <option value="por-definir">Aún no lo tengo claro</option>
                   </select>
@@ -73,7 +74,7 @@ export function QuotePage({ initialService }: { initialService: string }) {
         <section aria-labelledby="quote-alternative-title" className="border-t border-line bg-white py-14 lg:py-20">
           <div className="container-site">
             <p className="eyebrow text-petroleum">Canales de contacto</p>
-            <h2 id="quote-alternative-title" className="mt-3 font-display text-3xl font-semibold tracking-[-0.045em] text-forest sm:text-4xl">Contacto y WhatsApp pendientes de confirmación.</h2>
+            <h2 id="quote-alternative-title" className="mt-3 font-display text-3xl font-semibold tracking-[-0.045em] text-charcoal sm:text-4xl">Contacto y WhatsApp pendientes de confirmación.</h2>
             <p className="mt-5 max-w-2xl text-base leading-7 text-muted">El correo, teléfono y número oficial de WhatsApp se incorporarán cuando el cliente los valide. No se muestran canales ficticios.</p>
           </div>
         </section>
@@ -87,7 +88,7 @@ function Field({ label, id, required = false, help, children }: { label: string;
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
-        <label htmlFor={id} className="text-sm font-semibold text-forest">{label}{required ? <span aria-hidden="true"> *</span> : null}</label>
+        <label htmlFor={id} className="text-sm font-semibold text-charcoal">{label}{required ? <span aria-hidden="true"> *</span> : null}</label>
         {help ? <span className="text-xs text-muted">{help}</span> : null}
       </div>
       {children}

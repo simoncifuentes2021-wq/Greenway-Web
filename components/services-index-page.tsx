@@ -1,38 +1,22 @@
-import { InternalFlow } from '@/components/living-system/internal-flow';
-import { ServicesEcosystem } from '@/components/sections/services-ecosystem';
+import Image from 'next/image';
 import Link from 'next/link';
-import { Breadcrumbs } from '@/components/breadcrumbs';
+import { ServicesEcosystem } from '@/components/sections/services-ecosystem';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { ButtonLink } from '@/components/ui/button-link';
-import { ServiceIcon } from '@/components/ui/service-icon';
-import { services } from '@/data/site';
+import { whatsappNumber } from '@/data/site';
+import styles from './services-index-page.module.css';
 
-const serviceGroups = [
-  {
-    number: '01',
-    title: 'Operación ambiental y sanitaria',
-    description: 'Para ejecutar en terreno la limpieza, separación, gestión y recuperación de los residuos de una operación.',
-    slugs: ['reciclaje', 'limpieza', 'manejo-de-residuos', 'economia-circular'],
-  },
-  {
-    number: '02',
-    title: 'Medición, planificación y reportabilidad',
-    description: 'Para comprender impactos, definir acciones y respaldar la gestión mediante información organizada.',
-    slugs: ['huella-de-carbono', 'asesoria-ambiental', 'gestion-y-trazabilidad'],
-  },
-  {
-    number: '03',
-    title: 'Energía y movilidad',
-    description: 'Para incorporar soluciones solares y alternativas de desplazamiento en eventos, faenas y recintos.',
-    slugs: ['energias-renovables', 'movilidad-sostenible'],
-  },
-  {
-    number: '04',
-    title: 'Soluciones para industria audiovisual',
-    description: 'Para integrar criterios ambientales en la planificación y operación de producciones audiovisuales.',
-    slugs: ['sustentabilidad-audiovisual'],
-  },
+const environments = [
+  { title: 'Eventos', image: '/media/temporary/greenway-hero-event.jpg', position: 'center 55%' },
+  { title: 'Empresas', image: '/media/temporary/greenway-operations.jpg', position: 'center 50%' },
+  { title: 'Instituciones', image: '/media/temporary/greenway-field-assessment.jpg', position: 'center 50%' },
+] as const;
+
+const steps = [
+  { title: 'Entendemos el proyecto', description: 'Conocemos sus necesidades y objetivos.' },
+  { title: 'Diseñamos la solución', description: 'Definimos el alcance y la estructura de trabajo.' },
+  { title: 'Implementamos y hacemos seguimiento', description: 'Acompañamos el desarrollo de cada proyecto.' },
 ] as const;
 
 export function ServicesIndexPage() {
@@ -40,66 +24,74 @@ export function ServicesIndexPage() {
     <>
       <SiteHeader />
       <main>
-        <section className="internal-hero pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-36">
-          <InternalFlow />
+        <section className="internal-hero services-hero pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-36" style={{ backgroundImage: "linear-gradient(90deg, rgba(4,41,39,.78), rgba(6,75,73,.48)), url('/media/temporary/greenway-operations.jpg')", backgroundSize: 'cover', backgroundPosition: 'center 48%' }}>
           <div className="container-site">
-            <Breadcrumbs light items={[{ name: 'Inicio', href: '/' }, { name: 'Servicios', href: '/servicios' }]} />
             <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
-              <div>
-                <p className="eyebrow text-eco">Servicios ambientales y sanitarios</p>
-                <h1 className="display-title mt-5 max-w-5xl">Soluciones conectadas para cada operación.</h1>
-              </div>
+              <h1 className="display-title max-w-5xl">Soluciones conectadas para cada operación.</h1>
               <div className="max-w-xl lg:justify-self-end">
-                <p className="text-lg leading-8 text-white/72">Encuentra la solución según lo que necesitas ejecutar, medir o planificar. Greenway adapta cada servicio al contexto y los requerimientos del proyecto.</p>
-                <ButtonLink href="/cotizar" className="mt-8 !border-white !bg-white !text-forest hover:!bg-ivory">Cotizar servicio <span aria-hidden="true">→</span></ButtonLink>
+                <p className="text-lg leading-8 text-white/80">Explora nuestras áreas de especialidad y encuentra el servicio ideal para tu proyecto.</p>
+                <ButtonLink href="/cotizar" className="mt-8 !border-eco !bg-eco !text-white hover:!bg-forest">Cotizar servicio <span aria-hidden="true">→</span></ButtonLink>
               </div>
             </div>
           </div>
         </section>
 
         <ServicesEcosystem />
-        <section aria-labelledby="service-groups-title" className="section-space bg-ivory">
-          <div className="container-site">
-            <div className="max-w-3xl">
-              <p className="eyebrow text-petroleum">Ecosistema de servicios</p>
-              <h2 id="service-groups-title" className="mt-5 font-display text-[clamp(2.5rem,5vw,4.8rem)] font-semibold leading-none tracking-[-0.055em] text-forest">¿Qué necesita resolver tu proyecto?</h2>
-            </div>
 
-            <div className="mt-14 divide-y divide-line border-y border-line">
-              {serviceGroups.map((group, groupIndex) => {
-                const groupServices = group.slugs.map((slug) => services.find((service) => service.slug === slug)).filter((service): service is (typeof services)[number] => Boolean(service));
-                return (
-                  <article key={group.number} className={`grid gap-8 py-10 lg:grid-cols-[.72fr_1.28fr] lg:gap-20 lg:py-16 ${groupIndex === 1 ? '-mx-[var(--page-gutter)] bg-forest px-[var(--page-gutter)] text-white' : ''}`}>
-                    <div className={groupIndex % 2 === 1 ? 'lg:order-2' : ''}>
-                      <p className="font-display text-sm font-bold text-eco">{group.number}</p>
-                      <h3 className={`mt-5 font-display text-3xl font-semibold tracking-[-0.045em] sm:text-4xl ${groupIndex === 1 ? 'text-white' : 'text-forest'}`}>{group.title}</h3>
-                      <p className={`mt-5 max-w-lg text-base leading-7 ${groupIndex === 1 ? 'text-white/65' : 'text-muted'}`}>{group.description}</p>
-                    </div>
-                    <ul className={`${groupIndex % 2 === 1 ? 'lg:order-1' : ''} border-t ${groupIndex === 1 ? 'border-white/18' : 'border-line'}`}>
-                      {groupServices.map((service) => (
-                        <li key={service.slug} className={`border-b ${groupIndex === 1 ? 'border-white/18' : 'border-line'}`}>
-                          <Link href={`/servicios/${service.slug}`} className="group grid gap-3 py-6 sm:grid-cols-[3rem_.7fr_1.3fr_auto] sm:items-start sm:gap-6">
-                            <span className={`grid size-10 place-items-center rounded-full border ${groupIndex === 1 ? 'border-white/25 text-eco' : 'border-line text-petroleum'}`}><ServiceIcon slug={service.slug} className="size-5" /></span>
-                            <span className={`font-display text-xl font-semibold tracking-[-0.03em] ${groupIndex === 1 ? 'text-white' : 'text-forest'}`}>{service.name}</span>
-                            <span className={`text-sm leading-6 ${groupIndex === 1 ? 'text-white/62' : 'text-muted'}`}>{service.description}</span>
-                            <span aria-hidden="true" className={groupIndex === 1 ? 'text-eco' : 'text-forest'}>→</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                );
-              })}
+        <section aria-labelledby="environments-title" className={styles.environments}>
+          <div className="container-site">
+            <h2 id="environments-title">Soluciones para distintos entornos</h2>
+            <div className={styles.cards}>
+              {environments.map(({ title, image, position }) => (
+                <Link key={title} href="/#projects-title" className={styles.card} aria-label={`Explorar proyectos en ${title.toLowerCase()}`}>
+                  <Image src={image} alt="" fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" style={{ objectPosition: position }} />
+                  <span className={styles.photoNote}>Fotografía referencial</span>
+                  <span className={styles.cardLabel}>{title}<span aria-hidden="true">↗</span></span>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
 
-        <section aria-labelledby="services-cta-title" className="bg-eco py-16 sm:py-20 lg:py-28">
+        <section aria-labelledby="steps-title" className={styles.process}>
           <div className="container-site">
-            <p className="eyebrow text-forest/65">Solución personalizada</p>
-            <h2 id="services-cta-title" className="mt-5 max-w-5xl font-display text-[clamp(2.8rem,6vw,6rem)] font-semibold leading-[.95] tracking-[-0.065em] text-forest">¿Necesitas combinar varios servicios?</h2>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-forest/70">Cuéntanos el contexto de tu operación. Greenway puede planificar una solución conectada según sus requerimientos.</p>
-            <ButtonLink href="/cotizar" className="mt-9">Cotizar servicio <span aria-hidden="true">→</span></ButtonLink>
+            <h2 id="steps-title">De la planificación a la acción</h2>
+            <ol className={styles.steps}>
+              {steps.map((step, index) => (
+                <li key={step.title} className={styles.step}>
+                  <span className={styles.stepNumber}>0{index + 1}</span>
+                  <span className={styles.stepMarker} aria-hidden="true">{index + 1}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section aria-labelledby="services-app-title" className={styles.appSection}>
+          <div className={`container-site ${styles.appLayout}`}>
+            <div className={styles.appCopy}>
+              <h2 id="services-app-title">Servicio con información a tu alcance.</h2>
+              <p>AppGreenway permite a nuestros clientes acceder a información en tiempo real sobre la gestión realizada, consultar indicadores y revisar reportes de manera fácil desde el computador o celular.</p>
+              <Link href="/app-greenway" className={styles.appLink}>Conoce AppGreenway <span aria-hidden="true">↗</span></Link>
+            </div>
+            <div className={styles.appVisual}>
+              <div className={styles.appDesktop}><Image src="/media/computador.png" alt="Visualización referencial de AppGreenway en computador" fill sizes="(max-width: 800px) 90vw, 48vw" /></div>
+              <div className={styles.appPhone}><Image src="/media/Celular.png" alt="Visualización referencial de AppGreenway en celular" fill sizes="(max-width: 800px) 30vw, 14vw" /></div>
+              <span>Interfaz referencial</span>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="services-cta-title" className={styles.cta}>
+          <div className="container-site">
+            <h2 id="services-cta-title">¿Tienes un proyecto en mente? ¿O necesitas combinar varios servicios?</h2>
+            <p>Conversemos y encontremos la solución adecuada.</p>
+            <div className={styles.ctaActions}>
+              <Link href="/cotizar" className={styles.ctaPrimary}>Cotizar servicio <span aria-hidden="true">→</span></Link>
+              <a className={styles.ctaSecondary} href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer">Conversemos sobre tu proyecto <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </section>
       </main>
